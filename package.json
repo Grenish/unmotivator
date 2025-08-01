@@ -1,11 +1,19 @@
 {
   "name": "unmotivator",
   "version": "1.0.0",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/cjs/index.js",
+  "types": "dist/esm/index.d.ts",
+  "type": "module",
+  "exports": {
+    "import": "./dist/esm/index.js",
+    "require": "./dist/cjs/index.js"
+  },
   "scripts": {
-    "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm run build:esm && npm run build:cjs && npm run copy-files",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "copy-files": "copyfiles -u 1 src/**/*.json dist",
+    "test": "node test.mjs",
     "prepublishOnly": "npm run build"
   },
   "repository": {
@@ -15,13 +23,14 @@
   "keywords": [],
   "author": "",
   "license": "MIT",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/Grenish/unmotivator/issues"
   },
   "homepage": "https://github.com/Grenish/unmotivator#readme",
   "description": "",
   "devDependencies": {
+    "@types/node": "^20.14.2",
+    "copyfiles": "^2.4.1",
     "typescript": "^5.8.3"
   },
   "files": [

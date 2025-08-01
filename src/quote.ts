@@ -1,12 +1,21 @@
-const quotes: string[] = [
-    "You're not the only one failing today.",
-    "It gets worse before it gets... even worse.",
-    "Keep going. No one cares anyway.",
-    "Someone better already did this.",
-    "Your bugs have bugs.",
-    "Maybe you're just not cut out for this.",
-    "You'll figure it out... or not.",
-    "Don't worry, failure is always an option."
-];
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 
-export default quotes;
+let quotes: string[];
+
+async function loadQuotes() {
+    if (quotes) {
+        return quotes;
+    }
+
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+    const jsonPath = path.join(__dirname, "..", "quotes.json");
+
+    const data = await fs.readFile(jsonPath, "utf-8");
+    quotes = JSON.parse(data);
+    return quotes;
+}
+
+export default loadQuotes;
