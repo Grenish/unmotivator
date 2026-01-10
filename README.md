@@ -1,10 +1,10 @@
 # 😈 unmotivator
 
-> A library that gives you random demotivational quotes. Because sometimes you need brutal honesty.
+> A tiny library that returns random demotivational quotes — honest, blunt, and a little cruel.
 
 ## Installation
 
-```bash
+```unmotivator/README.md#L1-6
 # npm
 npm install unmotivator
 
@@ -17,59 +17,73 @@ pnpm add unmotivator
 
 ## Usage
 
-```typescript
-import unmotivate, {
-  unmotivateMany,
-  getAllQuotes,
-  getQuoteCount,
-} from "unmotivator";
+You can import the default export `unmotivate` (a function that returns a random quote from all categories) and the named exports `Dev` and `Gen` for category-specific quotes.
 
-// Get a single random demotivational quote
-const quote = unmotivate();
-console.log(quote);
-// Output: "Your bugs have bugs. And those bugs are judging you."
+```unmotivator/README.md#L1-16
+import unmotivate, { Dev, Gen } from "unmotivator";
 
-// Get multiple random quotes
-const quotes = unmotivateMany(3);
-console.log(quotes);
-// Output: ["quote1...", "quote2...", "quote3..."]
+// Default: random quote from all categories
+const any = unmotivate();
+console.log(any);
 
-// Get all quotes (for the full existential crisis experience)
-const allQuotes = getAllQuotes();
+// Dev-specific quote (two equivalent ways)
+const dev1 = Dev();
+const dev2 = unmotivate.Dev(); // dot-notation convenience
+console.log(dev1, dev2);
 
-// Get total quote count
-const count = getQuoteCount();
-console.log(`${count} ways to feel bad about yourself!`);
+// General quote (two equivalent ways)
+const gen1 = Gen();
+const gen2 = unmotivate.Gen(); // dot-notation convenience
+console.log(gen1, gen2);
+```
+
+If you need multiple quotes at once, there is no `unmotivateMany` exported by the package — simply call the function multiple times or build a small helper:
+
+```unmotivator/README.md#L17-32
+// Local helper to get multiple random quotes
+function unmotivateMany(count) {
+  return Array.from({ length: count }, () => unmotivate());
+}
+
+const three = unmotivateMany(3);
+console.log(three);
 ```
 
 ## API
 
-### `unmotivate(): string`
+- `default export — unmotivate(): string`  
+  Returns a random demotivational quote from all categories.
 
-Returns a random demotivational quote. Perfect for when you're feeling too good about yourself.
+- `named export — Dev(): string`  
+  Returns a random dev-focused demotivational quote.
 
-### `unmotivateMany(count: number): string[]`
+- `named export — Gen(): string`  
+  Returns a random general demotivational quote.
 
-Returns multiple random demotivational quotes. For when one just isn't enough to ruin your day.
+- `convenience properties`  
+  The default export also exposes the category helpers for dot-notation:
+  - `unmotivate.Dev()` — same as the named `Dev` export
+  - `unmotivate.Gen()` — same as the named `Gen` export
 
-### `getAllQuotes(): string[]`
-
-Returns all demotivational quotes at once. Warning: May cause existential crisis.
-
-### `getQuoteCount(): number`
-
-Returns the total number of demotivational quotes available.
+Notes:
+- The package does not currently export helpers like `getAllQuotes`, `getQuoteCount`, or `unmotivateMany`. If you need those, implement simple helpers in your app (examples above).
+- All functions return `string`.
 
 ## Example Use Cases
 
-- **CI/CD Pipelines**: Display a demotivational quote on every failed build
-- **Terminal Startup**: Greet yourself with harsh reality every morning
-- **Slack Bots**: Spread the misery to your entire team
-- **Error Pages**: Make your users feel _truly_ welcome
+- CI/CD: print a demotivational quote when a build fails
+- Terminal startup: greet yourself with a dose of reality
+- Chatbots: drop a quote into your team channel for maximum morale impact
+- Error pages: replace comforting copy with brutal honesty
 
 ## Contributing
 
-Got a soul-crushing quote to add? PRs are welcome! Just make sure it's _appropriately_ demotivating.
+PRs are welcome if you have more demotivational quotes to add. Please keep the tone consistent with the existing collection.
+
+When contributing:
+- Add quotes to the appropriate category (dev vs general).
+- Keep quotes as plain strings (one sentence / short paragraph preferred).
+- Follow repo contribution guidelines (tests/linting if present).
 
 ## License
 
